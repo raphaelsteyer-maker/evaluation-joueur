@@ -1,0 +1,752 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --background: oklch(1 0 0);
+  --foreground: oklch(0.145 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.145 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.145 0 0);
+  --primary: oklch(0.205 0 0);
+  --primary-foreground: oklch(0.985 0 0);
+  --secondary: oklch(0.97 0 0);
+  --secondary-foreground: oklch(0.205 0 0);
+  --muted: oklch(0.97 0 0);
+  --muted-foreground: oklch(0.556 0 0);
+  --accent: oklch(0.97 0 0);
+  --accent-foreground: oklch(0.205 0 0);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: oklch(0.577 0.245 27.325);
+  --border: oklch(0.922 0 0);
+  --input: oklch(0.922 0 0);
+  --ring: oklch(0.708 0 0);
+  --chart-1: oklch(0.646 0.222 41.116);
+  --chart-2: oklch(0.6 0.118 184.704);
+  --chart-3: oklch(0.398 0.07 227.392);
+  --chart-4: oklch(0.828 0.189 84.429);
+  --chart-5: oklch(0.769 0.188 70.08);
+  --radius: 0.625rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: oklch(0.12 0 0);
+  --foreground: oklch(0.98 0 0);
+  --card: oklch(0.15 0 0);
+  --card-foreground: oklch(0.98 0 0);
+  --popover: oklch(0.15 0 0);
+  --popover-foreground: oklch(0.98 0 0);
+  --primary: oklch(0.85 0 0);
+  --primary-foreground: oklch(0.15 0 0);
+  --secondary: oklch(0.25 0 0);
+  --secondary-foreground: oklch(0.98 0 0);
+  --muted: oklch(0.22 0 0);
+  --muted-foreground: oklch(0.65 0 0);
+  --accent: oklch(0.25 0 0);
+  --accent-foreground: oklch(0.98 0 0);
+  --destructive: oklch(0.45 0.2 27);
+  --destructive-foreground: oklch(0.98 0 0);
+  --border: oklch(0.25 0 0);
+  --input: oklch(0.25 0 0);
+  --ring: oklch(0.7 0 0);
+  --chart-1: oklch(0.55 0.2 220);
+  --chart-2: oklch(0.6 0.15 140);
+  --chart-3: oklch(0.5 0.18 30);
+  --chart-4: oklch(0.65 0.12 280);
+  --chart-5: oklch(0.58 0.16 80);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(0.269 0 0);
+  --sidebar-ring: oklch(0.439 0 0);
+}
+
+@theme inline {
+  /* optional: --font-sans, --font-serif, --font-mono if they are applied in the layout.tsx */
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Ajout des styles d'impression pour export PDF */
+
+/* Styles pour la vue plein écran d'export PDF */
+.pdf-export-fullscreen {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: white;
+  z-index: 9999;
+  overflow-y: auto;
+}
+
+/* Ajout style pour wrapper d'une seule évaluation */
+.pdf-page-wrapper-single {
+  width: 100%;
+  max-width: 210mm;
+  margin: 0 auto;
+  background: white;
+  padding: 20px;
+}
+
+/* Simplification radicale des styles @media print pour cibler uniquement la vue plein écran */
+@media print {
+  /* Réinitialisation complète pour l'impression */
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color-adjust: exact !important;
+  }
+
+  /* Masquer TOUT le body */
+  body {
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+  }
+
+  body > * {
+    display: none !important;
+  }
+
+  /* Afficher SEULEMENT la vue plein écran */
+  body > .pdf-export-fullscreen {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  /* Masquer les boutons et éléments de contrôle */
+  .screen-only {
+    display: none !important;
+  }
+
+  /* Conteneur scrollable visible à l'impression */
+  .pdf-print-container {
+    display: block !important;
+    width: 100% !important;
+    overflow: visible !important;
+    height: auto !important;
+  }
+
+  /* Saut de page entre chaque évaluation */
+  .pdf-page-wrapper,
+  .pdf-page-wrapper-single {
+    page-break-after: always !important;
+    page-break-inside: avoid !important;
+    display: block !important;
+    width: 100% !important;
+  }
+
+  .pdf-page-wrapper:last-child,
+  .pdf-page-wrapper-single:last-child {
+    page-break-after: auto !important;
+  }
+
+  /* Layout PDF avec bordures grises et arrondies - TAILLES RÉDUITES */
+  .pdf-page-container {
+    width: 100% !important;
+    min-height: auto !important;
+    max-height: none !important;
+    padding: 2mm 3mm !important;
+    background: white !important;
+    display: flex !important;
+    flex-direction: column !important;
+    font-size: 5.5px !important;
+    page-break-inside: avoid !important;
+    position: relative !important;
+    border: none !important;
+    /* Ajout padding-top de 10mm au lieu de margin pour que html2canvas le capture */
+    padding-top: 10mm !important;
+  }
+
+  /* Ligne 1: NOM + EVALUATEUR + DATE + EVA GLOBALE */
+  .pdf-page-container .pdf-header-row {
+    display: grid !important;
+    grid-template-columns: 3fr 1fr !important;
+    gap: 2px !important;
+    border-bottom: 2px solid #d0d0d0 !important;
+    padding-bottom: 1.5px !important;
+    margin-bottom: 2px !important;
+  }
+
+  .pdf-header-row .pdf-header-info {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5px !important;
+  }
+
+  .pdf-info-item {
+    font-size: 6px !important;
+    font-weight: 600 !important;
+    line-height: 1 !important;
+  }
+
+  /* Logo à droite de EVA GLOBALE au lieu d'en dessous */
+  .pdf-header-row .pdf-header-global {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border: 2px solid #d0d0d0 !important;
+    border-radius: 3px !important;
+    padding: 3px !important;
+    gap: 3px !important;
+    /* Ajout min-height pour centrer verticalement le contenu */
+    min-height: 24px !important;
+  }
+
+  .pdf-header-global strong {
+    font-size: 5.5px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    line-height: 1.2 !important;
+    white-space: nowrap !important;
+  }
+
+  .pdf-header-global .pdf-logo-large {
+    width: 22px !important;
+    height: 22px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+    /* Ajout display block et margin 0 pour l'alignement */
+    display: block !important;
+    margin: 0 !important;
+    vertical-align: middle !important;
+  }
+
+  /* Ligne 2: PROFIL CIBLE + PHOTO + SUPER POUVOIR + MOYENNE */
+  .pdf-page-container .pdf-top-row {
+    display: grid !important;
+    grid-template-columns: 2fr 1.3fr 1.3fr !important;
+    gap: 2px !important;
+    margin-bottom: 2px !important;
+    height: 70px !important;
+    max-height: 70px !important;
+  }
+
+  .pdf-top-row .pdf-radar-box,
+  .pdf-top-row .pdf-photo-box,
+  .pdf-top-row .pdf-summary-box {
+    border: 2px solid #d0d0d0 !important;
+    border-radius: 3px !important;
+    padding: 1.5px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    overflow: hidden !important;
+  }
+
+  .pdf-radar-box .pdf-box-title,
+  .pdf-photo-box .pdf-box-title {
+    font-size: 6px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    margin: 0 0 1px 0 !important;
+    border-bottom: 1px solid #d0d0d0 !important;
+    padding-bottom: 0.5px !important;
+  }
+
+  .pdf-radar-box {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+
+  .pdf-radar-box svg {
+    max-width: 100% !important;
+    max-height: 58px !important;
+    width: auto !important;
+    height: auto !important;
+  }
+
+  .pdf-photo-box .pdf-player-photo {
+    width: 100% !important;
+    height: calc(100% - 12px) !important;
+    object-fit: cover !important;
+    border-radius: 2px !important;
+  }
+
+  .pdf-top-row .pdf-summary-box {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 2px !important;
+    justify-content: space-around !important;
+  }
+
+  .pdf-summary-box .pdf-summary-item {
+    text-align: center !important;
+    border: 1px solid #d0d0d0 !important;
+    border-radius: 2px !important;
+    padding: 1.5px !important;
+  }
+
+  .pdf-summary-item strong {
+    display: block !important;
+    font-size: 5.5px !important;
+    font-weight: 700 !important;
+    margin-bottom: 0.5px !important;
+  }
+
+  .pdf-summary-item .pdf-summary-value {
+    font-size: 8px !important;
+    font-weight: 700 !important;
+  }
+
+  /* Lignes 3-5: Grille 2x3 des compétences */
+  .pdf-page-container .pdf-competences-grid {
+    display: grid !important;
+    grid-template-columns: 1fr 1fr !important;
+    gap: 2px !important;
+    flex: 1 !important;
+    min-height: 0 !important;
+    margin-bottom: 2px !important;
+  }
+
+  .pdf-competences-grid .pdf-competence-card {
+    border: 2px solid #d0d0d0 !important;
+    border-radius: 3px !important;
+    padding: 2px !important;
+    display: flex !important;
+    flex-direction: column !important;
+    page-break-inside: avoid !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+  }
+
+  .pdf-competence-card .pdf-competence-header {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    border-bottom: 1px solid #d0d0d0 !important;
+    padding-bottom: 1px !important;
+    margin-bottom: 1.5px !important;
+    gap: 2px !important;
+  }
+
+  .pdf-competence-header .pdf-competence-title {
+    font-size: 6px !important;
+    font-weight: 700 !important;
+    margin: 0 !important;
+    text-transform: uppercase !important;
+    line-height: 1 !important;
+  }
+
+  .pdf-competence-header .pdf-logo-small {
+    width: 14px !important;
+    height: 14px !important;
+    object-fit: contain !important;
+    flex-shrink: 0 !important;
+  }
+
+  .pdf-competence-card .pdf-subskills-list {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0px !important;
+    margin-bottom: 1.5px !important;
+    flex: 1 !important;
+    overflow: hidden !important;
+  }
+
+  .pdf-subskills-list .pdf-subskill-item {
+    font-size: 4.8px !important;
+    line-height: 1.1 !important;
+    padding: 0.3px 0 !important;
+    word-wrap: break-word !important;
+    overflow-wrap: break-word !important;
+  }
+
+  .pdf-subskill-item .pdf-subskill-label {
+    display: block !important;
+    font-size: 5.5px !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    margin-bottom: 0.3px !important;
+  }
+
+  .pdf-subskill-item .pdf-subskill-desc {
+    display: inline !important;
+    font-size: 4.8px !important;
+    font-style: italic !important;
+    line-height: 1 !important;
+    color: #555 !important;
+  }
+
+  .pdf-subskills-list .pdf-subskill-group {
+    margin-bottom: 1px !important;
+  }
+
+  .pdf-subskill-group .pdf-subskill-category {
+    font-size: 5.5px !important;
+    font-weight: 700 !important;
+    text-transform: uppercase !important;
+    margin-bottom: 0.3px !important;
+    border-bottom: 1px solid #e0e0e0 !important;
+    padding-bottom: 0.3px !important;
+  }
+
+  .pdf-subskill-item .pdf-subskill-value {
+    font-size: 4.8px !important;
+    font-weight: 600 !important;
+  }
+
+  .pdf-competence-card .pdf-observation-box {
+    border-top: 1px dashed #d0d0d0 !important;
+    padding-top: 1px !important;
+    margin-top: auto !important;
+    min-height: 8px !important;
+  }
+
+  .pdf-observation-box strong {
+    font-size: 4.8px !important;
+    font-weight: 700 !important;
+  }
+
+  .pdf-general-observation {
+    border: 2px solid #d0d0d0 !important;
+    border-radius: 3px !important;
+    padding: 2px !important;
+    margin-top: 2px !important;
+    min-height: 15px !important;
+  }
+
+  .pdf-general-observation strong {
+    font-size: 5.5px !important;
+    font-weight: 700 !important;
+    display: block !important;
+    margin-bottom: 1px !important;
+  }
+
+  .pdf-general-observation .pdf-observation-content {
+    font-size: 5.5px !important;
+    line-height: 1.1 !important;
+    min-height: 10px !important;
+  }
+
+  /* Assurer que toutes les images sont visibles */
+  img,
+  .print-image,
+  .pdf-logo-large,
+  .pdf-logo-small,
+  .pdf-player-photo {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    display: block !important;
+    visibility: visible !important;
+    page-break-inside: avoid !important;
+  }
+  /* Suppression des bordures pointillées à l'impression */
+  .page-break-after {
+    border-bottom: none !important;
+  }
+}
+
+/* Styles écran avec bordures grises et arrondies */
+.pdf-page-container {
+  max-width: 210mm;
+  margin: 0 auto;
+  padding: 8px;
+  background: white;
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-size: 10px;
+}
+
+.pdf-header-row {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 8px;
+  border-bottom: 2px solid #d0d0d0;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.pdf-header-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.pdf-info-item {
+  font-size: 11px;
+  font-weight: 600;
+}
+
+/* Logo à droite de EVA GLOBALE au lieu d'en dessous pour l'écran */
+.pdf-header-global {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  border: 2px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 4px;
+  gap: 8px;
+}
+
+.pdf-header-global strong {
+  /* Ajout line-height normal pour l'alignement */
+  line-height: 1.2;
+}
+
+.pdf-logo-large {
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+.pdf-top-row {
+  display: grid;
+  grid-template-columns: 2fr 1.3fr 1.3fr;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.pdf-radar-box,
+.pdf-photo-box,
+.pdf-summary-box {
+  border: 2px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-box-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-align: center;
+  margin: 0 0 4px 0;
+  border-bottom: 1px solid #d0d0d0;
+  padding-bottom: 4px;
+}
+
+.pdf-player-photo {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.pdf-summary-box {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: space-around;
+}
+
+.pdf-summary-item {
+  text-align: center;
+  border: 1px solid #d0d0d0;
+  border-radius: 4px;
+  padding: 4px;
+}
+
+.pdf-summary-value {
+  font-size: 14px;
+  font-weight: 700;
+  margin-top: 4px;
+}
+
+.pdf-competences-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  flex: 1;
+}
+
+.pdf-competence-card {
+  border: 2px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 8px;
+  display: flex;
+  flex-direction: column;
+}
+
+.pdf-competence-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #d0d0d0;
+  padding-bottom: 4px;
+  margin-bottom: 8px;
+}
+
+.pdf-competence-title {
+  font-size: 12px;
+  font-weight: 700;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.pdf-logo-small {
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+.pdf-subskills-list {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 8px;
+  flex: 1;
+}
+
+.pdf-subskill-item {
+  font-size: 10px;
+  line-height: 1.4;
+}
+
+/* Ajout styles écran pour labels et descriptions */
+.pdf-subskill-item .pdf-subskill-label {
+  display: block;
+  font-size: 11px;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-bottom: 2px;
+}
+
+.pdf-subskill-item .pdf-subskill-desc {
+  display: block;
+  font-size: 9px;
+  font-style: italic;
+  line-height: 1.3;
+  color: #666;
+}
+
+/* Ajout styles écran pour groupes de sous-compétences */
+.pdf-subskill-group {
+  margin-bottom: 8px;
+}
+
+.pdf-subskill-category {
+  font-size: 11px;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  border-bottom: 1px solid #e0e0e0;
+  padding-bottom: 2px;
+}
+
+.pdf-subskill-label {
+  font-size: 10px;
+  font-style: italic;
+}
+
+.pdf-subskill-value {
+  font-size: 10px;
+  font-weight: 600;
+}
+
+.pdf-observation-box {
+  border-top: 1px dashed #d0d0d0;
+  padding-top: 4px;
+  margin-top: auto;
+  min-height: 20px;
+  font-size: 9px;
+}
+
+/* Ajout style observation générale */
+.pdf-general-observation {
+  border: 2px solid #d0d0d0;
+  border-radius: 6px;
+  padding: 8px;
+  margin-top: 8px;
+  min-height: 40px;
+}
+
+.pdf-general-observation strong {
+  font-size: 11px;
+  font-weight: 700;
+  display: block;
+  margin-bottom: 4px;
+}
+
+.pdf-general-observation .pdf-observation-content {
+  font-size: 10px;
+  line-height: 1.4;
+  min-height: 20px;
+}
+
+.page-break-after {
+  margin-bottom: 24px;
+  padding-bottom: 24px;
+  border-bottom: 2px dashed #ccc;
+}
+
+.page-break-after:last-child {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
